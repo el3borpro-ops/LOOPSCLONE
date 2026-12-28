@@ -1,0 +1,16 @@
+name: Compilar motor
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -std=c++17 -O2 -static -D_USE_MATH_DEFINES engine.cpp -o loopsclone.exe
+      - run: python prueba.py
+      - run: ./loopsclone.exe loop.wav salida 24
+      - uses: actions/upload-artifact@v4
+        with:
+          name: loopsclone-windows
+          path: |
+            loopsclone.exe
+            salida/
